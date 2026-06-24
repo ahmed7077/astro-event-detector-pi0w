@@ -1,148 +1,197 @@
-Astronomical Event Detection System
+# Astronomical Event Detection System
 
-Raspberry Pi Zero 2 W Project
+## Raspberry Pi Zero 2 W Project
+
 Single-file implementation using Python, OpenCV, and DBSCAN
 
-Overview
+---
 
-This project is an automated Astronomical Event Detection System built for the Raspberry Pi Zero 2 W.
-It captures sky images, preprocesses them, and identifies multiple types of astronomical events using lightweight image-processing algorithms.
+## Overview
 
-Detected events include:
+This project is an automated **Astronomical Event Detection System** designed for the **Raspberry Pi Zero 2 W**.
 
-Meteor streaks
+It captures sky images, applies preprocessing techniques, and detects multiple types of astronomical events using lightweight computer vision algorithms optimized for low-power devices.
 
-Satellite tracks
+### Detected Events
 
-Star clusters
+* Meteor streaks
+* Satellite tracks
+* Star clusters
+* Aurora presence
+* Planetary alignment
 
-Aurora presence
+The system is designed to run efficiently on edge hardware without requiring deep learning models.
 
-Planetary alignment
+---
 
-The system is optimized to run on low-power hardware while maintaining accurate detection performance.
+## Features
 
-Features
+* Single-file implementation for simplified deployment
+* Real-time image capture using Pi Camera or USB webcam
+* Image preprocessing using histogram equalization and noise reduction
+* OpenCV-based detection pipeline
+* DBSCAN clustering for star pattern detection
+* Saves annotated detection outputs locally
+* Fully offline operation (no internet required)
 
-Single-file implementation for easy setup on Raspberry Pi
+---
 
-Automatically captures sky images using the Pi Camera (or USB webcam)
+## Detection Algorithms
 
-Performs histogram equalization and noise reduction for preprocessing
+### Meteor Detection
 
-Uses OpenCV for event identification
+Detects bright linear streaks using:
 
-Saves annotated detection outputs
+* Canny Edge Detection
+* Hough Line Transform
 
-No external deep-learning models required
+---
 
-Detection Algorithms
-Meteor Detection
+### Satellite Detection
 
-Identifies bright linear streaks in the sky using Canny Edge Detection and Hough Line Transform.
+Identifies thin moving streaks using:
 
-Satellite Detection
+* Adaptive thresholding
+* Contour analysis
 
-Detects small, thin streaks using adaptive thresholding and contour analysis.
+---
 
-Star Cluster Detection
+### Star Cluster Detection
 
-Uses DBSCAN clustering to group bright pixel regions representing star patterns.
+Uses:
 
-Aurora Detection
+* DBSCAN clustering
+  to group bright pixel regions representing star formations
 
-Detects green-dominant regions based on HSV color thresholding.
+---
 
-Planetary Alignment Detection
+### Aurora Detection
 
-Identifies aligned bright points using Hough Line Transform for planetary line estimation.
+Detects aurora activity using:
 
-Hardware Requirements
+* HSV color thresholding
+* Green intensity dominance analysis
 
-Raspberry Pi Zero 2 W (recommended)
+---
 
-Pi Camera Module (or any USB webcam supported by OpenCV)
+### Planetary Alignment Detection
 
-MicroSD card with Python 3 environment
+Detects linear alignment of bright celestial objects using:
 
-Internet optional (not required for operation)
+* Hough Line Transform
+* Geometric alignment estimation
 
-Software Requirements
+---
 
-Install dependencies using:
+## Hardware Requirements
 
+* Raspberry Pi Zero 2 W (recommended)
+* Pi Camera Module or USB webcam
+* MicroSD card with Python 3 installed
+* Power supply for Raspberry Pi
+
+---
+
+## Software Requirements
+
+Install dependencies:
+
+```bash id="a1k9dp"
 pip install opencv-python numpy scikit-learn
+```
 
-File: astro_event_detector.py
+---
 
-This single file includes:
+## File Structure
 
-Camera capture
+```text id="m9q2ld"
+astro_event_detector.py
+README.md
+```
 
-Preprocessing
+---
 
-All five detection algorithms
+## Implementation
 
-A consolidated analysis pipeline
+All functionality is contained in a single Python file:
 
-Saving annotated detection results
+### `astro_event_detector.py`
 
-Run the system using:
+Includes:
 
+* Camera initialization and image capture
+* Preprocessing pipeline
+* All detection algorithms
+* Event classification logic
+* Image annotation and saving
+
+---
+
+## How to Run
+
+```bash id="v3k9qp"
 python3 astro_event_detector.py
+```
 
+---
 
-Output images will be saved in the same directory with names such as:
+## Output
 
+Detected events are saved as annotated images:
+
+```text id="z2m8qp"
 meteor_capture_YYYYMMDD_HHMMSS.jpg
 satellite_capture_YYYYMMDD_HHMMSS.jpg
 aurora_capture_YYYYMMDD_HHMMSS.jpg
+```
 
-Output
+### Terminal Output Examples
 
-If events are detected, the script prints their names and saves annotated images.
-If no events are detected, it prints:
+* If events are detected:
 
+```
+Detected Events: Meteor, Satellite
+```
+
+* If no events are detected:
+
+```
 No astronomical events detected.
+```
 
-Project Structure (Single-File)
-astro_event_detector.py
-README.md
+---
 
-How It Works
+## How It Works
 
-The Raspberry Pi captures an image.
+1. Raspberry Pi captures sky image using camera module
+2. Image is preprocessed (noise reduction, enhancement)
+3. Each detection algorithm runs sequentially
+4. Results are classified and stored
+5. Annotated output images are saved locally
 
-The preprocessing module reduces noise and enhances detail.
+---
 
-Each detection method runs sequentially on the image.
+## Limitations
 
-Detected events are stored and saved with visual annotations.
+* Performance affected under cloudy or low-visibility conditions
+* Raspberry Pi Zero 2 W camera limits high-resolution accuracy
+* Aurora detection is heuristic and color-threshold based
+* Planetary alignment works best under clear night skies
 
-Results are printed in the terminal.
+---
 
-Limitations
+## Future Improvements
 
-Low-light or cloudy conditions may reduce accuracy
+* Deep learning-based classification for meteors and satellites
+* Flask-based web dashboard for remote monitoring
+* Time-lapse sky capture system
+* Event logging with timestamps and analytics
+* Multi-frame tracking for improved object detection
 
-Pi Zero 2 W camera sensor quality limits fine detail detection
+---
 
-Aurora detection is heuristic and relies on color intensity
+## License
 
-Planetary alignment detection works best with bright, clear night skies
+This project is intended for educational and research purposes only. It may be used freely for academic and personal learning purposes.
 
-Future Improvements
-
-Add deep-learning-based meteor/satellite classification
-
-Integrate Flask web UI for remote monitoring
-
-Add time-lapse support
-
-Store detection logs with timestamps
-
-Enable multi-frame tracking for better satellite detection
-
-License
-
-This project is open-source and may be used for academic or personal learning purposes.****
+---
